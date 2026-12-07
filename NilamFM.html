@@ -127,7 +127,6 @@ body.low-data *{animation-duration:.01ms!important;transition-duration:.01ms!imp
 .rec-btn.recording{color:#fff;background:#e11d48;border-color:#e11d48;animation:recPulse 1.2s ease-in-out infinite}
 @keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,.45)}50%{box-shadow:0 0 0 8px rgba(225,29,72,0)}}
 .rec-status{font-size:11px;font-weight:800;color:#e11d48;white-space:nowrap}
-#waveCanvas{width:120px;height:28px;border-radius:8px;background:var(--panel2)}
 .rec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .rec-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rec-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -175,10 +174,6 @@ body.low-data *{animation-duration:.01ms!important;transition-duration:.01ms!imp
 .modal h4{margin:18px 0 10px;font-size:15px}
 .related-rail{display:grid;grid-auto-flow:column;grid-auto-columns:170px;gap:10px;overflow:auto;padding-bottom:6px;scrollbar-width:thin}
 .related-rail .card-art{aspect-ratio:1}
-.widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
-.widget .list-item{padding:8px}
-body.mini-player .np-meta,body.mini-player #volume,body.mini-player #waveCanvas,body.mini-player #npTimer,body.mini-player #castBtn{display:none}
-body.mini-player .playerbar{padding:8px 14px}
 
 /* ================= UX redesign layer ================= */
 :root{
@@ -299,8 +294,6 @@ h1{font-size:19px;letter-spacing:.4px}
 .modal-meta .mi b,.modal-meta .mi span{overflow-wrap:anywhere}
 .social-row{align-items:center}
 .related-rail{align-items:stretch}
-.widgets{align-items:start}
-.widget .list{align-content:start}
 @media (max-width:760px){
   .hero{align-items:flex-start;flex-direction:column}
   .hero-art{width:100%}
@@ -319,12 +312,6 @@ html{--font-scale:1}
 body{font-size:calc(16px * var(--font-scale,1))}
 body.high-contrast{--muted:color-mix(in srgb,var(--text) 88%,transparent)}
 [data-theme="light"].high-contrast,html[data-theme="light"] body.high-contrast{--muted:#3a4560}
-.fab{position:fixed;right:16px;bottom:calc(var(--nav-h) + var(--player-h) + 22px);z-index:55;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:24px;box-shadow:var(--shadow-lg);display:grid;place-items:center;transition:transform .18s var(--ease)}
-.fab:hover{transform:scale(1.07)}
-.fab-menu{position:fixed;right:16px;bottom:calc(var(--nav-h) + var(--player-h) + 86px);z-index:56;width:230px;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:18px;box-shadow:var(--shadow-lg);padding:8px;display:none}
-.fab-menu.open{display:block;animation:pageIn .18s ease both}
-.fab-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:11px 12px;border-radius:12px;font-weight:700;text-align:left}
-.fab-menu button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
 /* ===== Station listing view modes ===== */
 .view-seg{margin:2px 0 10px}
@@ -460,7 +447,6 @@ button,a,input,select,textarea,label{touch-action:manipulation}
   .player-controls .icon-btn{width:42px;height:42px}
   .rec-actions .icon-btn{width:40px;height:40px}
   #eqViz{width:72px;height:26px}
-  #waveCanvas{width:84px;height:24px}
 }
 @media (max-width:380px){
   .nav-btn small{font-size:7px}
@@ -489,10 +475,8 @@ button,a,input,select,textarea,label{touch-action:manipulation}
 
 /* ===== Mobile declutter (player bar + hero) ===== */
 @media (max-width:760px){
-  #waveCanvas,#castBtn,#miniBtn{display:none}
 }
 @media (max-width:560px){
-  #back15Btn,#fwd15Btn{display:none}
   #eqViz{width:64px;height:24px}
   .player-controls .icon-btn{width:40px;height:40px}
   .player-controls .play-btn{width:44px;height:44px;font-size:18px}
@@ -502,6 +486,9 @@ button,a,input,select,textarea,label{touch-action:manipulation}
   .hero-art{min-height:84px;border-radius:18px}
   .hero h2{font-size:26px}
   .hero-actions .primary-btn,.hero-actions .ghost-btn{padding:9px 14px;font-size:13px}
+}
+
+/* ===== Studio file transcription ===== */
 }
 
 </style>
@@ -557,14 +544,6 @@ button,a,input,select,textarea,label{touch-action:manipulation}
       <div id="featuredEnglish" class="rail"></div>
       <h3 class="section-title" data-i18n="trending">Trending & Recommended</h3>
       <div id="trending" class="grid"></div>
-      <div class="widgets">
-        <article class="panel widget"><h3 data-i18n="wPopular">Most Popular</h3><div id="wPopular" class="list"></div></article>
-        <article class="panel widget"><h3 data-i18n="wLatest">Latest Added</h3><div id="wLatest" class="list"></div></article>
-        <article class="panel widget"><h3 data-i18n="wNews">News Channels</h3><div id="wNews" class="list"></div></article>
-        <article class="panel widget"><h3 data-i18n="wRecent">Recently Played</h3><div id="wRecent" class="list"></div></article>
-      </div>
-      <h3 class="section-title" data-i18n="podcastsAudio">Podcasts, News &amp; Audio</h3>
-      <div id="dirLinks" class="grid"></div>
     </section>
 
     <section id="favoritesView" class="page" aria-label="Favorites">
@@ -624,14 +603,7 @@ button,a,input,select,textarea,label{touch-action:manipulation}
           <label class="switch-row"><span data-i18n="sleepAutoRec">Auto-record</span><input id="sleepAutoRec" type="checkbox"></label>
           <p id="sleepStatus" class="muted"></p>
         </article>
-        <article class="panel">
-          <h3 data-i18n="wakeAlarm">Wake-up alarm</h3>
-          <div class="alarm-row">
-            <input id="alarmTime" type="time">
-            <select id="alarmStation"></select>
-          </div>
-          <label class="switch-row"><span data-i18n="alarmEnabled">Enabled</span><input id="alarmEnabled" type="checkbox"></label>
-        </article>
+
         <article class="panel">
           <h3 data-i18n="equalizer">Equalizer</h3>
           <div class="seg" id="eqSeg" role="group" aria-label="Equalizer preset"></div>
@@ -715,8 +687,21 @@ button,a,input,select,textarea,label{touch-action:manipulation}
         <article class="panel">
           <h3 data-i18n="stt">Voice-to-Text</h3>
           <div class="rec-head-actions">
-            <select id="sttLang"><option value="ta-IN">தமிழ்</option><option value="en-IN">English</option></select>
+            <select id="sttLang">
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="en-IN">English</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="te-IN">తెలుగు (Telugu)</option>
+            </select>
             <button id="sttBtn" class="primary-btn" type="button" data-i18n="sttStart">Start</button>
+          </div>
+          <div class="rec-head-actions" style="margin-top:8px">
+            <label class="ghost-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="sttAutoPunct"> <span data-i18n="autoPunct">Auto punctuation</span>
+            </label>
+            <label class="ghost-btn" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="sttTimestamps"> <span data-i18n="timestamps">Timestamps</span>
+            </label>
           </div>
           <textarea id="sttOut" class="tx-out" rows="7" data-i18n-attr="placeholder:sttPlaceholder" placeholder="Transcript appears here…"></textarea>
           <div class="rec-head-actions" style="margin-top:8px">
@@ -726,6 +711,8 @@ button,a,input,select,textarea,label{touch-action:manipulation}
           </div>
           <h3 class="section-title" style="margin-top:14px" data-i18n="transcripts">Saved transcripts</h3>
           <div id="txList" class="list"></div>
+        </article>
+
         </article>
       </div>
       </div>
@@ -852,22 +839,17 @@ button,a,input,select,textarea,label{touch-action:manipulation}
     </div>
     <div class="player-controls">
       <button id="favCurrent" class="icon-btn" type="button" aria-label="Favorite current" title="Favorite">♡</button>
-      <button id="back15Btn" class="icon-btn" type="button" aria-label="Back 15 seconds" title="Back 15s">⏪</button>
       <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous">⏮</button>
       <button id="playBtn" class="play-btn" type="button" aria-label="Play">▶</button>
       <button id="nextBtn" class="icon-btn" type="button" aria-label="Next">⏭</button>
-      <button id="fwd15Btn" class="icon-btn" type="button" aria-label="Forward 15 seconds" title="Forward 15s">⏩</button>
       <button id="shareBtn" class="icon-btn" type="button" aria-label="Share station" title="Share">↗</button>
       <button id="recBtn" class="icon-btn rec-btn" type="button" aria-label="Record" title="Record (R)">⏺</button>
       <button id="recPauseBtn" class="icon-btn" type="button" aria-label="Pause recording" title="Pause/Resume (P)" hidden>⏸</button>
     </div>
     <canvas id="eqViz" width="96" height="30" aria-hidden="true" title="EQ visualizer"></canvas>
-    <canvas id="waveCanvas" width="120" height="28" aria-hidden="true"></canvas>
     <button id="eqBtn" class="icon-btn" type="button" aria-label="Equalizer" title="Equalizer">EQ</button>
     <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute" title="Mute (M)">🔊</button>
     <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
-    <button id="castBtn" class="icon-btn" type="button" aria-label="Cast" title="Cast">⧉</button>
-    <button id="miniBtn" class="icon-btn" type="button" aria-label="Mini player" title="Mini player">–</button>
     <span id="npTimer" class="muted"></span>
     <span id="recStatus" class="rec-status" hidden></span>
   </footer>
@@ -881,15 +863,6 @@ button,a,input,select,textarea,label{touch-action:manipulation}
     <button class="nav-btn" data-view="studio" type="button"><span>◈</span><small data-i18n="navStudio">Studio</small></button>
     <button class="nav-btn" data-view="settings" type="button"><span>⚙</span><small data-i18n="navSettings">Settings</small></button>
   </nav>
-</div>
-<button id="fabBtn" class="fab" type="button" aria-label="Quick actions" title="Quick actions">+</button>
-<div id="fabMenu" class="fab-menu">
-  <button type="button" data-fab="favorites"><span>♥</span><span data-i18n="playFavorites">Play favorites</span></button>
-  <button type="button" data-fab="surprise"><span>🎲</span><span data-i18n="surpriseMe">Surprise me</span></button>
-  <button type="button" data-fab="record"><span>⏺</span><span data-i18n="recStart">Start recording</span></button>
-  <button type="button" data-fab="sleep"><span>🌙</span><span>Sleep 30 min</span></button>
-  <button type="button" data-fab="share"><span>↗</span><span data-i18n="shareStation">Share station</span></button>
-  <button type="button" data-fab="search"><span>⌕</span><span data-i18n="navSearch">Search</span></button>
 </div>
 <div id="stationModal" class="modal" hidden>
   <div class="modal-backdrop" data-close></div>
@@ -1218,8 +1191,8 @@ const I18N = {
     heroSub: 'Pick a station and keep listening.', playFeatured: 'Play featured', surpriseMe: 'Surprise me',
     featuredTamil: 'Featured Tamil', featuredEnglish: 'Featured English', trending: 'Trending & Recommended',
     favorites: 'Favorites', favoritesHint: 'Tap the heart on any station to save it here.',
-    library: 'Library', recentlyPlayed: 'Recently played', sleepTimer: 'Sleep timer', wakeAlarm: 'Wake-up alarm',
-    alarmEnabled: 'Enabled', equalizer: 'Equalizer', eqNote: 'Applied when the stream allows audio routing.', eqIntensity: 'Intensity',
+    library: 'Library', recentlyPlayed: 'Recently played', sleepTimer: 'Sleep timer',
+    equalizer: 'Equalizer', eqNote: 'Applied when the stream allows audio routing.', eqIntensity: 'Intensity',
     settings: 'Settings', language: 'Language', appearance: 'Appearance', dataSaver: 'Data saver',
     lowData: 'Low-data mode', lowDataHint: 'Hides images and reduces motion for slower connections.',
     recording: 'Recording', recordingNote: 'Offline recording is disabled. Streams are live broadcasts; save only content you have rights to record.',
@@ -1232,7 +1205,7 @@ const I18N = {
     listeningStats: 'plays', stationUnavailable: 'Stream unavailable. Try another station.', sleepEnded: 'Sleep timer ended.',
     shareText: 'Listen to {name} on Nilam FM', copied: 'Station link copied', voiceNotSupported: 'Voice search is not supported here.',
     eqUnavailable: 'Equalizer needs audio permission for this stream.', favoriteAdded: 'Added to favorites', favoriteRemoved: 'Removed from favorites',
-    qualityHD: 'HD', qualityHQ: 'HQ', qualitySTD: 'STD', liveBadge: 'LIVE', alarmRinging: 'Alarm: playing {name}',
+    qualityHD: 'HD', qualityHQ: 'HQ', qualitySTD: 'STD', liveBadge: 'LIVE',
     tamil: 'Tamil', english: 'English', recommendedForYou: 'Recommended for you', becauseYouListen: 'Because you listen to {name}',
     navRecordings: 'Recordings', recordings: 'Recordings', recordingsSub: 'Recorded live streams saved as MP3.',
     exportRec: 'Export', importRec: 'Import', recSearchPlaceholder: 'Search recordings', sortNewest: 'Newest', sortOldest: 'Oldest',
@@ -1264,6 +1237,7 @@ const I18N = {
     sttUnsupported: 'Speech recognition is not supported in this browser', txDeleted: 'Transcript deleted', txSaved: 'Transcript saved',
     navDocs: 'Docs', docs: 'Docs & AI', docsHint: 'Write, listen and analyze — everything runs on your device.',
     dtRecord: 'Record', dtEdit: 'Editor', dtTts: 'Speech', dtRead: 'Reader', dtStats: 'Stats',
+    autoPunct: 'Auto punctuation', timestamps: 'Timestamps',
     docTitlePh: 'Document title', docEditPh: 'Type or paste your transcript here…',
     aiSummarize: 'Summarize', aiFix: 'Fix text', aiKeywords: 'Keywords', aiActions: 'Action items',
     findPh: 'Find…', replPh: 'Replace…', replace: 'Replace', saveDoc: 'Save doc',
@@ -1280,8 +1254,8 @@ const I18N = {
     heroSub: 'ஒரு நிலையத்தைத் தேர்ந்தெடுத்து தொடர்ந்து கேளுங்கள்.', playFeatured: 'சிறந்த நிலையத்தை இயக்கு', surpriseMe: 'எனக்காக ஒரு நிலையம்',
     featuredTamil: 'சிறந்த தமிழ் நிலையங்கள்', featuredEnglish: 'சிறந்த ஆங்கில நிலையங்கள்', trending: 'பிரபலம் & பரிந்துரைகள்',
     favorites: 'பிடித்தவை', favoritesHint: 'எந்த நிலையத்தையும் இதயத்தால் சேமியுங்கள்.',
-    library: 'நூலகம்', recentlyPlayed: 'சமீபத்தில் கேட்டவை', sleepTimer: 'Sleep timer', wakeAlarm: 'Wake-up alarm',
-    alarmEnabled: 'இயக்கு', equalizer: 'சமன்பாடு', eqNote: 'ஸ்ட்ரீம் அனுமதித்தால் மட்டும் EQ பொருந்தும்.', eqIntensity: 'தீவிரம்',
+    library: 'நூலகம்', recentlyPlayed: 'சமீபத்தில் கேட்டவை', sleepTimer: 'Sleep timer',
+    equalizer: 'சமன்பாடு', eqNote: 'ஸ்ட்ரீம் அனுமதித்தால் மட்டும் EQ பொருந்தும்.', eqIntensity: 'தீவிரம்',
     settings: 'அமைப்புகள்', language: 'மொழி', appearance: 'தோற்றம்', dataSaver: 'டேட்டா சேவர்',
     lowData: 'குறைந்த டேட்டா பயன்முறை', lowDataHint: 'மெதுவான இணைப்புகளுக்கு படங்களை மறைத்து இயக்கத்தைக் குறைக்கும்.',
     recording: 'பதிவு', recordingNote: 'ஆஃப்லைன் பதிவு முடக்கப்பட்டுள்ளது. ஸ்ட்ரீம்கள் நேரடி ஒலிபரப்புகள்; உங்களுக்கு உரிமை உள்ளதை மட்டும் சேமிக்கவும்.',
@@ -1294,7 +1268,7 @@ const I18N = {
     listeningStats: 'முறை', stationUnavailable: 'ஸ்ட்ரீம் கிடைக்கவில்லை. வேறு நிலையத்தை முயற்சிக்கவும்.', sleepEnded: 'Sleep timer ended.',
     shareText: 'நிலம் FM இல் {name} கேளுங்கள்', copied: 'நிலைய இணைப்பு நகலெடுக்கப்பட்டது', voiceNotSupported: 'இங்கு குரல் தேடல் ஆதரிக்கப்படவில்லை.',
     eqUnavailable: 'இந்த ஸ்ட்ரீமுக்கு சமன்பாடு அனுமதி தேவை.', favoriteAdded: 'பிடித்தவற்றில் சேர்க்கப்பட்டது', favoriteRemoved: 'பிடித்தவற்றிலிருந்து நீக்கப்பட்டது',
-    qualityHD: 'HD', qualityHQ: 'HQ', qualitySTD: 'STD', liveBadge: 'நேரடி', alarmRinging: 'அலாரம்: {name} இயக்கப்படுகிறது',
+    qualityHD: 'HD', qualityHQ: 'HQ', qualitySTD: 'STD', liveBadge: 'நேரடி',
     tamil: 'தமிழ்', english: 'English', recommendedForYou: 'உங்களுக்கான பரிந்துரை', becauseYouListen: '{name} கேட்பதால்',
     navRecordings: 'பதிவுகள்', recordings: 'பதிவுகள்', recordingsSub: 'பதிவு செய்யப்பட்ட நேரடி ஸ்ட்ரீம்கள் MP3 ஆக சேமிக்கப்படும்.',
     exportRec: 'ஏற்றுமதி', importRec: 'இறக்குமதி', recSearchPlaceholder: 'பதிவுகளைத் தேடு', sortNewest: 'புதியது', sortOldest: 'பழையது',
@@ -1327,6 +1301,7 @@ const I18N = {
     sttUnsupported: 'இந்த உலாவியில் பேச்சு அறிதல் ஆதரிக்கப்படவில்லை', txDeleted: 'உரை நீக்கப்பட்டது', txSaved: 'உரை சேமிக்கப்பட்டது',
     navDocs: 'ஆவணங்கள்', docs: 'ஆவணங்கள் & AI', docsHint: 'எழுது, கேள், பகுப்பாய்வு — அனைத்தும் உங்கள் சாதனத்திலேயே.',
     dtRecord: 'பதிவு', dtEdit: 'எடிட்டர்', dtTts: 'பேச்சு', dtRead: 'படிப்பான்', dtStats: 'புள்ளிவிவரம்',
+    autoPunct: 'தானியக்க நிறுத்தற்குறி', timestamps: 'நேர முத்திரைகள்',
     docTitlePh: 'ஆவணத் தலைப்பு', docEditPh: 'உரை உள்ளிடவும் அல்லது ஒட்டவும்…',
     aiSummarize: 'சுருக்கம்', aiFix: 'உரை திருத்து', aiKeywords: 'முக்கியச் சொற்கள்', aiActions: 'செயல் உருப்படிகள்',
     findPh: 'தேடு…', replPh: 'மாற்று…', replace: 'மாற்று', saveDoc: 'ஆவணமாகச் சேமி',
@@ -1657,14 +1632,6 @@ const STATIONS = [
   {id:'td-yugam-radio', name:'Yugam Radio', lang:'ta', genre:'Music', city:'India', popularity:55, quality:'HQ', src:'https://s6.yesstreaming.net:19012/stream', desc:{en:'Tamil radio — music from India.', ta:'யுகம் வானொலி — India வானொலி.'}},
   {id:'td-yugamradio', name:'Yugam Radio 2', lang:'ta', genre:'Music', city:'India', popularity:55, quality:'HQ', src:'https://s6.yesstreaming.net:19012/stream;', desc:{en:'Tamil radio — music from India.', ta:'யுகம் வானொலி 2 — India வானொலி.'}}
 ];
-const DIRECTORY_LINKS = [
-  {name:'Zeno.FM English (U.S.)', sub:'500+ English stations directory', url:'https://zeno.fm/radio/languages/English%20(U.S.)/', tag:'Directory'},
-  {name:'NPR', sub:'News & talk podcasts', url:'https://www.npr.org/podcasts/', tag:'Podcast'},
-  {name:'BBC World Service', sub:'Global news & documentaries', url:'https://www.bbc.co.uk/sounds', tag:'News'},
-  {name:'Spotify Podcasts', sub:'Technology & culture shows', url:'https://open.spotify.com/genre/podcasts-web', tag:'Podcast'},
-  {name:'Audible', sub:'Audiobooks & originals', url:'https://www.audible.com/', tag:'Audiobook'},
-  {name:'TED Talks Daily', sub:'Ideas & technology', url:'https://www.ted.com/podcasts', tag:'Technology'}
-];
 const STATION_META = {
   'suryan-fm':{country:'India',listeners:482000,homepage:'https://www.suryanfm.in/',freq:'93.5 MHz'},
   'big-fm-tamil':{country:'India',listeners:615000,homepage:'https://www.bigfm.in/',freq:'92.7 MHz'},
@@ -1745,7 +1712,7 @@ const state = {
   lang:'en', theme:'dark', lowData:false,
   favorites:[], recent:[], counts:{},
   eq:'off', volume:0.9,
-  sleepEnd:0, alarmTime:'07:00', alarmEnabled:false, alarmStationId:'', alarmFired:'',
+  sleepEnd:0,
   currentId:null, view:'home', filters:{q:'',lang:'',genre:'',city:'',sort:'popularity'},
   recBitrate:192, autoStopMin:0, sleepAutoRecord:false, recActive:false,
   recSearch:'', recSort:'newest', recFavorites:[], scheduled:[], recFilter:{q:'',sort:'newest'}, homeCat:'all', muted:false, prevVolume:0.9, fontScale:1, contrast:'normal', viewMode:'grid', org:'all', searchLimit:24, autoplay:true, eqGain:100
@@ -1844,7 +1811,7 @@ function renderHome(){
   $('#heroTitle').textContent = hero.name;
   $('#heroSub').textContent = stationDesc(hero);
   $('#heroArt').innerHTML = `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:64px;font-weight:900;color:#fff">${esc(initials(hero.name))}</div>`;
-  renderCatChips(); renderCategoryGrid(); renderWidgets(); renderDirLinks();
+  renderCatChips(); renderCategoryGrid();
 }
 function renderCatChips(){
   const el=$('#catChips'); if(!el) return;
@@ -1866,20 +1833,7 @@ function renderCategoryGrid(){
   const list=catStations(state.homeCat);
   el.innerHTML = state.homeCat==='all' ? '' : `<h3 class="section-title" style="grid-column:1/-1">${esc(t('cat'+(state.homeCat==='ta'?'Tamil':state.homeCat==='news'?'News':state.homeCat==='devotional'?'Devotional':state.homeCat==='intl'?'Intl':state.homeCat==='trending'?'Trending':'Hits')))}</h3>` + list.map(cardHTML).join('');
 }
-function renderDirLinks(){
-  const el=$('#dirLinks'); if(!el)return;
-  el.innerHTML=DIRECTORY_LINKS.map((l,i)=>`<article class="card" data-ext="${i}" tabindex="0" role="button"><div class="card-art"><span class="fallback" style="font-size:22px">${esc(l.tag)}</span><span class="quality">↗</span></div><div class="card-body"><div class="card-title">${esc(l.name)}</div><div class="card-sub">${esc(l.sub)}</div></div></article>`).join('');
-}
-function renderWidgets(){
-  const popular=[...STATIONS].sort((a,b)=>b.popularity-a.popularity).slice(0,6);
-  const latest=[...STATIONS].slice(-6).reverse();
-  const news=STATIONS.filter(s=>/news|talk/i.test(s.genre)).slice(0,6);
-  const recent=state.recent.map(r=>byId(r.id)).filter(Boolean).slice(0,6);
-  $('#wPopular').innerHTML=popular.map(listItemHTML).join('');
-  $('#wLatest').innerHTML=latest.map(listItemHTML).join('');
-  $('#wNews').innerHTML=news.length?news.map(listItemHTML).join(''):emptyHTML('—');
-  $('#wRecent').innerHTML=recent.length?recent.map(listItemHTML).join(''):emptyHTML(t('recentEmpty'));
-}
+
 function relatedStations(s){
   return STATIONS.filter(x=>x.id!==s.id && (x.lang===s.lang || x.genre===s.genre || x.country===s.country)).sort((a,b)=>b.popularity-a.popularity).slice(0,8);
 }
@@ -1982,9 +1936,7 @@ function renderLibrary(){
   $('#recentList').innerHTML = recent.length ? recent.map(listItemHTML).join('') : emptyHTML(t('recentEmpty'));
   $('#sleepSeg').innerHTML = SLEEP_OPTIONS.map(m=>`<button type="button" data-sleep="${m}" class="${sleepMinutesLeft()===m?'active':''}">${m===0?t('sleepOff'):m+' min'}</button>`).join('');
   updateSleepStatus();
-  $('#alarmStation').innerHTML = STATIONS.map(s=>`<option value="${esc(s.id)}" ${state.alarmStationId===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
-  $('#alarmTime').value = state.alarmTime || '07:00';
-  $('#alarmEnabled').checked = !!state.alarmEnabled;
+
   const sar=$('#sleepAutoRec'); if(sar) sar.checked=!!state.sleepAutoRecord;
   $('#eqSeg').innerHTML = EQ_PRESETS.map(p=>`<button type="button" data-eq="${p.id}" class="${state.eq===p.id?'active':''}">${esc(p.name[state.lang]||p.name.en)}</button>`).join('');
   const eg=$('#eqGain'); if(eg){ eg.value=state.eqGain==null?100:state.eqGain; const gv=$('#eqGainVal'); if(gv) gv.textContent=(state.eqGain==null?100:state.eqGain)+'%'; }
@@ -2358,8 +2310,6 @@ function bind(){
     if(state.eq==='off'){ state.eq=state.eqPrev||'pop'; } else { state.eqPrev=state.eq; state.eq='off'; }
     ensureAudioGraph(); applyEq(); save(); renderLibrary(); if(state.currentId) playStation(state.currentId);
   });
-  $('#back15Btn').addEventListener('click',()=>{ const el=activeEl(); if(el&&el.duration) el.currentTime=Math.max(0,el.currentTime-15); });
-  $('#fwd15Btn').addEventListener('click',()=>{ const el=activeEl(); if(el&&el.duration) el.currentTime=Math.min(el.duration,el.currentTime+15); });
   $('#micRecBtn').addEventListener('click',()=>{ mic.active ? micStop() : micStart(); });
   $('#micPauseBtn').addEventListener('click',()=>{ mic.paused ? micResume() : micPause(); });
   $('#micBitrate').addEventListener('change',e=>{ mic.bitrate=+e.target.value||192; });
@@ -2402,13 +2352,9 @@ function bind(){
   $('#importRecBtn').addEventListener('click',()=>$('#importRecFile').click());
   $('#importRecFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importRecordings(f); e.target.value=''; });
   $('#muteBtn').addEventListener('click',toggleMute);
-  $('#castBtn').addEventListener('click',tryCast);
-  $('#miniBtn').addEventListener('click',()=>document.body.classList.toggle('mini-player'));
   $('#playFavsBtn').addEventListener('click',()=>{ const favs=state.favorites.map(byId).filter(Boolean); if(!favs.length){toast(t('favoritesEmpty'));return;} playStation(favs[0].id); state.favQueue=favs.map(s=>s.id); save(); });
   $('#notifBtn').addEventListener('click',async()=>{ if(!('Notification' in window)){ $('#notifStatus').textContent=t('notifOff'); return; } const p=await Notification.requestPermission(); $('#notifStatus').textContent=p==='granted'?t('notifOn'):p==='denied'?t('notifDenied'):t('notifOff'); });
   $('#resetBtn').addEventListener('click',()=>{ if(confirm('Reset all app settings? Recordings are kept.')){ localStorage.removeItem(STORE_KEY); location.reload(); } });
-  $('#fabBtn').addEventListener('click',e=>{ e.stopPropagation(); $('#fabMenu').classList.toggle('open'); });
-  document.addEventListener('click',e=>{ if(!e.target.closest('#fabMenu')&&!e.target.closest('#fabBtn')) $('#fabMenu').classList.remove('open'); });
   document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeStation));
   $('#volume').value = state.muted?0:state.volume; $('#volume').addEventListener('input',e=>{ state.volume=+e.target.value; audio.volume=state.volume; audioFx.volume=state.volume; recAudio.volume=state.volume; if(state.muted&&state.volume>0){state.muted=false;$('#muteBtn').textContent='🔊';} save(); });
   const wire = el => { el.addEventListener('play',renderPlayer); el.addEventListener('pause',renderPlayer); el.addEventListener('playing',()=>{ el._rc=0; renderPlayer(); }); el.addEventListener('error',()=>{ if(el===audioFx){ if(!fxBlocked){ fxBlocked=true; if(state.currentId) playStation(state.currentId,{fallback:true}); } } else if(state.currentId){ const tries=(el._rc=(el._rc||0)+1); if(tries<=3){ setTimeout(()=>{ if(state.currentId){ const s=byId(state.currentId); if(s){ el.src=s.src; el.volume=state.volume; el.play().catch(()=>{}); } } },1000*tries); } else { state.currentId=null; renderPlayer(); } } }); };
@@ -2530,9 +2476,7 @@ function bind(){
     if (e.target.id==='fCity'){ state.filters.city=e.target.value; save(); state.searchLimit=24; renderSearch(); }
     if (e.target.id==='fOrg'){ state.filters.org=e.target.value; save(); state.searchLimit=24; renderSearch(); }
     if (e.target.id==='fSort'){ state.filters.sort=e.target.value; save(); state.searchLimit=24; renderSearch(); }
-    if (e.target.id==='alarmTime'){ state.alarmTime=e.target.value||'07:00'; state.alarmFired=''; save(); }
-    if (e.target.id==='alarmEnabled'){ state.alarmEnabled=e.target.checked; state.alarmFired=''; save(); }
-    if (e.target.id==='alarmStation'){ state.alarmStationId=e.target.value; save(); }
+
     if (e.target.id==='settingsLowData'){ state.lowData=e.target.checked; save(); applyStatic(); renderPlayer(); }
     if (e.target.id==='sleepAutoRec'){ state.sleepAutoRecord=e.target.checked; save(); }
     if (e.target.id==='autoplayToggle'){ state.autoplay=e.target.checked; save(); }
@@ -2568,15 +2512,7 @@ function setSleep(min){
   if (state.sleepAutoRecord && !rec.active) setTimeout(()=>{ if(state.sleepEnd) startRecording(); },500);
 }
 function hhmm(d=new Date()){ return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
-function checkAlarm(){
-  if (!state.alarmEnabled || !state.alarmTime) return;
-  const now = hhmm();
-  if (now!==state.alarmTime || state.alarmFired===now) return;
-  const id = state.alarmStationId || state.currentId || (STATIONS.find(s=>s.lang==='ta'&&s.featured)||STATIONS[0]).id;
-  const s = byId(id); if (!s) return;
-  state.alarmFired = now; save();
-  playStation(s.id);
-}
+
 function startVoice(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const native = window.NilamBridge && NilamBridge.sttAvailable && NilamBridge.sttAvailable();
@@ -2597,11 +2533,7 @@ function toggleMute(){
   else { state.prevVolume=state.volume||0.9; state.muted=true; state.volume=0; els.forEach(e=>e.volume=0); }
   $('#volume').value=state.muted?0:state.volume; $('#muteBtn').textContent=state.muted?'🔇':'🔊'; save();
 }
-function tryCast(){
-  const el=activeEl();
-  if(el && el.remote){ el.remote.prompt().then(()=>toast(t('casting'))).catch(()=>toast(t('castUnavailable'))); }
-  else toast(t('castUnavailable'));
-}
+
 function handleHash(){
   const m = location.hash.match(/station=([^&]+)/); if(!m) return;
   const id = decodeURIComponent(m[1]); if (byId(id)) playStation(id);
@@ -3027,12 +2959,27 @@ function sttStart(){
   }
   sttRec=new SR(); sttRec.lang=lang;
   sttRec.continuous=true; sttRec.interimResults=true; sttKeep=true;
-  sttRec.onresult=e=>{ let fin='',int=''; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal){ if(!sttHandleCmd(r[0].transcript)) fin+=' '+r[0].transcript; } else int+=' '+r[0].transcript; } if(fin){ sttText+=fin+' '; } sttInterim=int; const o=$('#sttOut'); if(o) o.value=(sttText+sttInterim).trim(); };
+  sttRec.onresult=e=>{ let fin='',int=''; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal){ let txt=r[0].transcript; if(!sttHandleCmd(txt)){ txt=$('#sttAutoPunct')?.checked?sttAutoPunct(txt):txt; if($('#sttTimestamps')?.checked){ const ts=new Date().toLocaleTimeString(); txt=`[${ts}] ${txt}`; } fin+=' '+txt; } } else int+=' '+r[0].transcript; } if(fin){ sttText+=fin+' '; } sttInterim=int; const o=$('#sttOut'); if(o) o.value=(sttText+sttInterim).trim(); };
   sttRec.onend=()=>{ if(sttKeep){ try{sttRec.start()}catch(e){} } };
   sttRec.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed') toast(t('micDenied')); };
   try{ sttRec.start(); sttUI(true); }catch(e){ toast(t('sttUnsupported')); }
 }
 function sttStop(){ sttKeep=false; if(sttNative){ sttNative=false; try{NilamBridge.sttStop()}catch(e){} } if(sttRec){ try{sttRec.stop()}catch(e){} sttRec=null; } sttUI(false); }
+function sttAutoPunct(txt){
+  txt=txt.trim();
+  if(!txt) return txt;
+  const lower=txt.toLowerCase();
+  if(lower.endsWith('comma')||lower.endsWith('காமா')) return txt.replace(/comma|காமா$/i,'')+',';
+  if(lower.endsWith('period')||lower.endsWith('full stop')||lower.endsWith('நிறுத்தற்குறி')) return txt.replace(/period|full stop|நிறுத்தற்குறி$/i,'.')+' ';
+  if(lower.endsWith('question mark')||lower.endsWith('கேள்குறி')) return txt.replace(/question mark|கேள்குறி$/i,'?')+' ';
+  if(lower.endsWith('exclamation')||lower.endsWith('ஆச்சரியக்குறி')) return txt.replace(/exclamation|ஆச்சரியக்குறி$/i,'!')+' ';
+  if(lower.endsWith('new line')||lower.endsWith('new paragraph')||lower.endsWith('புதிய வரி')) return txt.replace(/new line|new paragraph|புதிய வரி$/i,'')+'\n';
+  if(lower.endsWith('delete last')||lower.endsWith('கடைசியை நீக்கு')){ const o=$('#sttOut'); if(o){ const cur=o.value; const lastSpace=cur.lastIndexOf(' '); if(lastSpace>0) o.value=cur.slice(0,lastSpace); else o.value=''; } return ''; }
+  if(lower.endsWith('save')||lower.endsWith('சேமி')){ $('#sttSave').click(); return ''; }
+  if(lower.endsWith('copy')||lower.endsWith('நகல்')){ $('#sttCopy').click(); return ''; }
+  if(lower.endsWith('clear')||lower.endsWith('அழி')){ $('#sttClear').click(); return ''; }
+  return txt.endsWith('.')||txt.endsWith('?')||txt.endsWith('!')||txt.endsWith(',')?txt:txt+'.';
+}
 function renderTx(){
   const el=$('#txList'); if(!el) return;
   if(!txDB.length){ el.innerHTML=emptyHTML(t('noTranscripts')); return; }
@@ -3054,15 +3001,17 @@ function setDTab(tab){ document.querySelectorAll('[data-dtab]').forEach(b=>b.cla
 /* voice commands inside dictation */
 function sttCmd(f){
   const c=(f||'').toLowerCase().trim().replace(/[.!?,;:]+$/,'');
-  if(/^(new paragraph|paragraph|new section)$/.test(c)) return {ins:'\n\n'};
-  if(/^(new line|next line|line break)$/.test(c)) return {ins:'\n'};
-  if(/^comma$/.test(c)) return {ins:', '};
-  if(/^(full ?stop|period|dot|full stop)$/.test(c)) return {ins:'. '};
-  if(/^(question mark)$/.test(c)) return {ins:'? '};
-  if(/^exclamation( mark)?$/.test(c)) return {ins:'! '};
+  if(/^(new paragraph|paragraph|new section|புதிய பத்தி|பத்தி)$/.test(c)) return {ins:'\n\n'};
+  if(/^(new line|next line|line break|புதிய வரி|வரி)$/.test(c)) return {ins:'\n'};
+  if(/^comma|காமா$/.test(c)) return {ins:', '};
+  if(/^(full ?stop|period|dot|full stop|நிறுத்தற்குறி|முற்றுப்புள்ளி)$/.test(c)) return {ins:'. '};
+  if(/^(question mark|கேள்குறி)$/.test(c)) return {ins:'? '};
+  if(/^exclamation( mark)?|ஆச்சரியக்குறி$/.test(c)) return {ins:'! '};
   if(/^(colon|semi ?colon)$/.test(c)) return {ins:c.startsWith('semi')?'; ':': '};
-  if(/^(stop|stop listening|stop dictation|that is all)$/.test(c)) return {stop:true};
-  if(/^(save|save transcript|save it|done)$/.test(c)) return {save:true};
+  if(/^(stop|stop listening|stop dictation|that is all|நிறுத்து|பேச்சை நிறுத்து)$/.test(c)) return {stop:true};
+  if(/^(save|save transcript|save it|done|சேமி|சேமிக்க|முடிந்தது)$/.test(c)) return {save:true};
+  if(/^(copy|copy text|நகல்|நகலெடு)$/.test(c)) return {copy:true};
+  if(/^(clear|clear text|delete|அழி|நீக்கு)$/.test(c)) return {clear:true};
   return null;
 }
 function sttInsert(s){ const o=$('#sttOut'); if(!o)return; const a=o.selectionStart??o.value.length,b=o.selectionEnd??a; o.value=o.value.slice(0,a)+s+o.value.slice(b); o.selectionStart=o.selectionEnd=a+s.length; }
@@ -3070,6 +3019,8 @@ function sttHandleCmd(f){ const cmd=sttCmd(f); if(!cmd)return false;
   if(cmd.ins){ sttInsert(cmd.ins); toast(t('voiceCmd')); return true; }
   if(cmd.stop){ sttStop(); toast(t('voiceCmd')); return true; }
   if(cmd.save){ const v=$('#sttOut').value.trim(); if(v){ txDB.unshift({id:'tx-'+Date.now(),ts:Date.now(),text:v,lang:state.lang}); txPersist(); renderTx(); try{statTrack('words',(v.match(/\S+/g)||[]).length)}catch(e){} $('#sttOut').value=''; sttText=''; sttInterim=''; toast(t('txSaved')); } sttStop(); return true; }
+  if(cmd.copy){ $('#sttCopy').click(); toast(t('voiceCmd')); return true; }
+  if(cmd.clear){ $('#sttClear').click(); toast(t('voiceCmd')); return true; }
   return false;
 }
 
@@ -3216,7 +3167,7 @@ function setViewDocs(){ setDTab('record'); docLoad(); docStats(); if(speechSynth
 async function init(){
   state.currentEp=null; state.epQueue=null; applyPodSpeed();
   const psp=$('#podSpeed'); if(psp) psp.value=String(pod.speed||1);
-  applyStatic(); bind(); renderChips(); renderHome(); renderSearch(); renderFavorites(); renderLibrary(); renderSettingsSegs(); renderPlayer();
+  applyStatic(); bind(); renderHome(); renderSearch(); renderFavorites(); renderLibrary(); renderSettingsSegs(); renderPlayer();
   $('#searchInput').value = state.filters.q || '';
   recAudio.addEventListener('error',()=>{ if(rec.active){ cleanupRec(); toast(t('recError')); if(state.currentId){ const s=byId(state.currentId); const el=activeEl(); if(s&&el!==recAudio){ el.src=s.src; el.volume=state.volume; el.play().catch(()=>{}); } } renderPlayer(); } });
   $('#muteBtn').textContent = state.muted?'🔇':'🔊';
